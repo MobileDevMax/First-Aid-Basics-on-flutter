@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(FirstAidApp());
+
+class FirstAidApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'First Aid Basics',
+      theme: ThemeData(
+        primarySwatch: Colors.red,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+      ),
+      home: TopicsScreen(),
+    );
+  }
+}
+
+class TopicsScreen extends StatelessWidget {
+  final List<Topic> topics = [
+    Topic(
+      title: 'CPR (Cardiopulmonary Resuscitation)',
+      content:
+          '1. Call emergency services.\n2. Check if the person is breathing.\n3. Start chest compressions: 30 compressions at a rate of 100-120 per minute.\n4. Give 2 rescue breaths.\n5. Repeat until help arrives or person recovers.',
+    ),
+    Topic(
+      title: 'Bleeding Control',
+      content:
+          '1. Apply direct pressure to the wound using a clean cloth.\n2. Elevate the injured area if possible.\n3. Keep pressure until bleeding stops.\n4. Seek medical help if bleeding is severe.',
+    ),
+    Topic(
+      title: 'Burn Treatment',
+      content:
+          '1. Cool the burn under running cool water for 10-20 minutes.\n2. Remove tight items from the burned area.\n3. Cover the burn with a sterile, non-fluffy dressing.\n4. Do not apply creams or ice directly.\n5. Seek medical help for serious burns.',
+    ),
+    Topic(
+      title: 'Choking',
+      content:
+          '1. Encourage coughing if the person can breathe.\n2. If not breathing, perform abdominal thrusts (Heimlich maneuver).\n3. Call emergency services if obstruction does not clear.\n4. Continue until object is expelled or help arrives.',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('First Aid Basics'),
+      ),
+      body: ListView.builder(
+        itemCount: topics.length,
+        itemBuilder: (context, index) {
+          final topic = topics[index];
+          return ListTile(
+            title: Text(topic.title),
+            trailing: Icon(Icons.arrow_forward),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => TopicDetailScreen(topic: topic),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class Topic {
+  final String title;
+  final String content;
+
+  Topic({required this.title, required this.content});
+}
+
+class TopicDetailScreen extends StatelessWidget {
+  final Topic topic;
+
+  const TopicDetailScreen({Key? key, required this.topic}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(topic.title),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Text(
+          topic.content,
+          style: TextStyle(fontSize: 16),
+        ),
+      ),
+    );
+  }
+}
